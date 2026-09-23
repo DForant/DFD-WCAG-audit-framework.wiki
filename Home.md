@@ -1,5 +1,32 @@
 # Welcome to the DFD-WCAG-ADA-audit-framework wiki!
 
+## Architecture & Execution Flow
+```
+Plaintext
+[ Issue Labeled / Opened: "ai-task" ]
+               │
+               ▼
+[ Step 1: Checkout Codebase & Install Dependencies ]
+               │
+               ▼
+[ Step 2: Run agent-runner.mjs via Google AI Studio ]
+    • Extracts Issue Title, Body & Repo Context
+    • Prompts Gemini 1.5 Pro / Flash
+    • Receives file diffs or updated files
+    • Writes modifications directly to disk
+               │
+               ▼
+[ Step 3: Run Local Validation Tests (npm test) ]
+         │               │
+      (Passes)        (Fails)
+         │               ▼
+         │        [ Post Failure Comment to Issue & Abort ]
+         ▼
+[ Step 4: Create Branch & Submit Pull Request ]
+    • Uses peter-evans/create-pull-request
+    • Links PR directly to Issue ("Closes #<id>")
+```
+
 ## Roadmap
 
 [Day 1: Engine Initialization] ──► [Day 2: Dogfooding & Tuning] ──► [Day 3: Reporting & Packaging]
